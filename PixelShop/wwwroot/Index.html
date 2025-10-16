@@ -1,0 +1,47 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PixelShop — Demo Proxy</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="container">
+        <h1>PixelShop — Proxy Pattern</h1>
+        <p>Prueba lecturas y mira los headers <code>X-Proxy-*</code> (HIT/MISS, clave y duración).</p>
+
+        <div class="card">
+            <h2>Producto</h2>
+            <div class="row">
+                <label for="pid">ID:</label>
+                <input id="pid" type="number" value="1" min="1" />
+                <button id="btnGet">GET /api/productos/{id}</button>
+                <button id="btnPrecio">GET /api/productos/{id}/precio-iva</button>
+            </div>
+            <pre id="output" class="box"></pre>
+        </div>
+
+        <div class="card">
+            <h2>Historial de llamadas</h2>
+            <table id="hist">
+                <thead>
+                    <tr><th>Endpoint</th><th>X-Proxy-Cache</th><th>Key</th><th>Duración (ms)</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>Limpiar caché (opcional)</h2>
+            <div class="row">
+                <input id="cacheKey" type="text" placeholder="prod:1 o precioiva:1" />
+                <button id="btnClear">POST /api/productos/clear-cache?key=...</button>
+            </div>
+            <pre id="outClear" class="box"></pre>
+        </div>
+    </div>
+
+    <script src="site.js"></script>
+</body>
+</html>
